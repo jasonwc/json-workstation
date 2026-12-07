@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Bootstrap script for JSON-PAPERBOOK (Papercompute work Mac, aarch64-darwin)
+# Bootstrap script for JSON-PAPERBOOK (Hyperbolic work Mac, aarch64-darwin)
 # Assumes:
 #   - Xcode Command Line Tools are installed
 #   - This repo is already cloned somewhere (this script lives inside it)
@@ -189,7 +189,7 @@ apply_darwin() {
 # ---------- main ----------
 
 main() {
-  info "Bootstrapping $HOSTNAME (Papercompute work Mac)"
+  info "Bootstrapping $HOSTNAME (Hyperbolic work Mac)"
   echo
 
   check_arch

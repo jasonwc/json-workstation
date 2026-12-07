@@ -77,7 +77,7 @@ darwin.lib.darwinSystem {
           # moved to 26.11pre-git. Remove once HM bumps master past 26.05.
           home.enableNixpkgsReleaseCheck = false;
           programs.home-manager.enable = true;
-          programs.git.settings.user.email = "jason@papercompute.com";
+          programs.git.settings.user.email = "jason@hyperbolic.ai";
           programs.colima = {
             enable = true;
             configFile = ./colima.yaml;

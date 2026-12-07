@@ -13,7 +13,7 @@ the Macs, home-manager only on Linux.
 | Host | Config Key | Type |
 |---|---|---|
 | Personal MacBook (also dev SSH server) | `JSON-MACBOOK16` | nix-darwin |
-| Work MacBook (Papercompute) | `JSON-PAPERBOOK` | nix-darwin |
+| Work MacBook (Hyperbolic) | `JSON-PAPERBOOK` | nix-darwin |
 | Personal Linux (json-mini, Pop!_OS) | `JSON-Mini` | home-manager |
 | WSL (json-station) | `JSON-STATION` | home-manager |
 

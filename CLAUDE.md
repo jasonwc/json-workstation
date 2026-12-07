@@ -20,7 +20,7 @@ json-workstation — Nix flake managing system and home environment configuratio
 | Host | Config Key | Directory | Platform | Config System |
 |------|-----------|-----------|----------|---------------|
 | Personal MacBook (also dev SSH server) | `JSON-MACBOOK16` | `hosts/personal-macbook` | aarch64-darwin | nix-darwin |
-| Work MacBook (Papercompute) | `JSON-PAPERBOOK` | `hosts/paperbook` | aarch64-darwin | nix-darwin |
+| Work MacBook (Hyperbolic) | `JSON-PAPERBOOK` | `hosts/paperbook` | aarch64-darwin | nix-darwin |
 | Personal Linux (Pop!_OS) | `JSON-Mini` | `hosts/json-mini` | x86_64-linux | home-manager |
 | WSL | `JSON-STATION` | `hosts/json-station` | x86_64-linux | home-manager |
 
