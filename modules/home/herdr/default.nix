@@ -2,7 +2,7 @@
 
 # herdr — a terminal agent multiplexer, evaluated as a replacement for the
 # tmux + smug + sesh `mux` flow (modules/home/mux) when driving Claude Code
-# across forester groves (~/workspace/paper-forest).
+# across forester groves (~/workspace/papercomputeco/paper-forest).
 #
 # Why it earns its place next to tmux: herdr detects per-agent state
 # (idle/working/blocked/done) by reading pane output and raises a desktop

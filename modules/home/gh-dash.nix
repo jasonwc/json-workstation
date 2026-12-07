@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 let
-  # Every member of the paper forest (~/workspace/paper-forest/forester.toml).
+  # Every member of the paper forest (~/workspace/papercomputeco/paper-forest/forester.toml).
   # Keep in sync when members are added or removed there.
   forestRepos = [
     # OS
