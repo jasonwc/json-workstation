@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Move the pinned coding agents to their latest upstream releases: rewrites
 # `version` and every platform's sha256 in modules/home/*-native.nix (and
-# herdr-core's in modules/home/herdr/herdr-core-native.nix), and the dsh
-# version in modules/home/deepseek-harness.nix. Review the diff, then
-# `update` to apply.
+# herdr-core's in modules/home/herdr/herdr-core-native.nix, antigravity's build
+# id and sha512s), and the dsh version in modules/home/deepseek-harness.nix.
+# Review the diff, then `update` to apply.
 #
 #   scripts/bump-agents.sh                 # all of them
 #   scripts/bump-agents.sh opencode pi     # just these
@@ -90,6 +90,29 @@ bump_herdr-core() {
   done
 }
 
+bump_antigravity() {
+  local f=antigravity-native.nix base=https://storage.googleapis.com/antigravity-public/antigravity-cli v m build
+  v=$(curl -fsSL "$base/latest")
+  report antigravity "$(current $f)" "$v"
+  m=$(curl -fsSL "$base/$v/manifest.json")
+  build=$(jq -r '.platforms["darwin-arm"].url' <<<"$m" | sed -nE "s|.*/$v-([0-9]+)/.*|\1|p")
+  [[ $build =~ ^[0-9]+$ ]] || {
+    echo "antigravity: no build id in manifest URLs" >&2
+    exit 1
+  }
+  set_version $f "$v"
+  BUILD="$build" perl -0pi -e 's/^(\s*build = ")[^"]+(";)/${1}$ENV{BUILD}${2}/m' $f
+  for d in darwin-arm darwin-x64 linux-arm-musl linux-x64-musl; do
+    local sha
+    sha=$(jq -r --arg d "$d" '.platforms[$d].sha512' <<<"$m")
+    [[ $sha =~ ^[0-9a-f]{128}$ ]] || {
+      echo "bad sha512 for $d: '$sha'" >&2
+      exit 1
+    }
+    SEL="$d" SHA="$sha" perl -0pi -e 's/(= "\Q$ENV{SEL}\E";\n\s*sha512 = ")[0-9a-f]+/${1}$ENV{SHA}/' $f
+  done
+}
+
 bump_dsh() {
   local f=deepseek-harness.nix v
   v=$(npm view @deepseek-ai/dsh dist-tags.latest)
@@ -98,12 +121,12 @@ bump_dsh() {
 }
 
 agents=("$@")
-[[ ${#agents[@]} -gt 0 ]] || agents=(claude codex opencode pi dsh herdr-core)
+[[ ${#agents[@]} -gt 0 ]] || agents=(claude codex opencode pi antigravity dsh herdr-core)
 for a in "${agents[@]}"; do
   case $a in
-  claude | codex | opencode | pi | dsh | herdr-core) "bump_$a" ;;
+  claude | codex | opencode | pi | antigravity | dsh | herdr-core) "bump_$a" ;;
   *)
-    echo "unknown agent: $a (claude, codex, opencode, pi, dsh, herdr-core)" >&2
+    echo "unknown agent: $a (claude, codex, opencode, pi, antigravity, dsh, herdr-core)" >&2
     exit 1
     ;;
   esac
