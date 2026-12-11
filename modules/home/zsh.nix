@@ -95,13 +95,19 @@ in
   # through login shells. `ssh host cmd` runs a non-login zsh, which sources
   # only ~/.zshenv, so without this entry no Nix-installed tool (hc for the
   # Herdr apps, rex, herdr) is visible over SSH. nix-darwin's /etc/zshenv
-  # already covers the Macs.
+  # already covers the Macs. The multi-user daemon install keeps `nix` itself
+  # in the default profile, added by /etc/profile.d/nix.sh, which zsh never
+  # reads; without it `update` over SSH dies in home-manager with
+  # "nix: command not found".
   home.sessionPath = [
     "$HOME/.local/bin"
     "$HOME/.cargo/bin"
     "$HOME/go/bin"
   ]
-  ++ lib.optional pkgs.stdenv.isLinux "$HOME/.nix-profile/bin";
+  ++ lib.optionals pkgs.stdenv.isLinux [
+    "$HOME/.nix-profile/bin"
+    "/nix/var/nix/profiles/default/bin"
+  ];
 
   programs.zsh = {
     enable = true;
