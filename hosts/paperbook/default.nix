@@ -13,6 +13,7 @@ darwin.lib.darwinSystem {
     ../../modules/darwin/colima.nix
     ../../modules/darwin/rex-tunnels.nix
     ../../modules/darwin/ssh-server.nix
+    ./hub-gather.nix
     {
       networking.hostName = "JSON-PAPERBOOK";
       networking.localHostName = "JSON-PAPERBOOK";
