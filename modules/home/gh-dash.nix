@@ -1,68 +1,9 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 let
-  # Every member of the paper forest (~/workspace/papercomputeco/paper-forest/forester.toml).
-  # Keep in sync when members are added or removed there.
-  forestRepos = [
-    # OS
-    "papercomputeco/stereOS"
-    "papercomputeco/agentd"
-    "papercomputeco/stereosd"
-    "papercomputeco/speaker-wire"
-    "papercomputeco/masterblaster"
-    "pcc-labs/capstan"
-    # Platform
-    "papercomputeco/cloud"
-    "papercomputeco/tenant-api"
-    "papercomputeco/paper"
-    "papercomputeco/tko"
-    "papercomputeco/console.papercompute.com"
-    "papercomputeco/infra"
-    "papercomputeco/dashboards"
-    # Telemetry
-    "papercomputeco/tapes"
-    "papercomputeco/tapesctl"
-    "papercomputeco/tapes-harnesses"
-    "papercomputeco/pgtapes"
-    "papercomputeco/search-cassette"
-    "papercomputeco/skills-cassette"
-    "papercomputeco/export-cassette"
-    "papercomputeco/session-chat-cassette"
-    "papercomputeco/labels-cassette"
-    "papercomputeco/summary-cassette"
-    # Monetization
-    "papercomputeco/pdoubloons"
-    "papercomputeco/warehouse"
-    # Backoffice
-    "papercomputeco/opencost-s3-exporter"
-    "papercomputeco/email-templates"
-    # Tooling
-    "papercomputeco/daggerverse"
-    "papercomputeco/paperadm"
-    # Skills / ecosystem
-    "papercomputeco/skills"
-    "papercomputeco/flake-skills"
-    # Sites
-    "papercomputeco/stereos.ai"
-    "papercomputeco/site"
-    "papercomputeco/tapes.dev"
-    "pcc-labs/wireframe"
-    # Demos
-    "papercomputeco/pokemon"
-    "pcc-labs/pokemon-kafka"
-    "pcc-labs/deepgram-demo"
-    "pcc-labs/tapes-ai-sdk-example"
-    "pcc-labs/agent-orchestrator-demo"
-    "pcc-labs/overdub"
-    "pcc-labs/moonlander"
-    "pcc-labs/sweeper"
-    "pcc-labs/openclaw-in-a-box"
-    "pcc-labs/mb-tapes-mock"
-    # Org
-    "papercomputeco/.github"
-  ];
-
-  inForest = lib.concatMapStringsSep " " (r: "repo:${r}") forestRepos;
+  # Work PRs/issues: every repo in the two work orgs. Multiple `org:` qualifiers OR
+  # together in GitHub search. (Not a per-repo list: this repo is public.)
+  inForest = "org:papercomputeco org:pcc-labs";
 
   # `gh greptile`: whether each of my open PRs is ready to merge (CI, Greptile
   # score, review), or the rendered Greptile summary for one PR. The gh module
