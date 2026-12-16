@@ -116,6 +116,9 @@ darwin.lib.darwinSystem {
             awscli2
             flarectl
             fluxcd
+            # Grafana CLI for grafana.hyperbolic.ai. ~/.config/gcx stays unmanaged:
+            # `gcx login` writes its token there.
+            gcx
             netlify-cli
             dbeaver-bin
             beekeeper-studio
