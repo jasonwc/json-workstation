@@ -1,4 +1,4 @@
-# Rex (Superlogical's multiplexer, private beta): a personal Rex server on json-mini, from
+# Rex (Superlogical's multiplexer): a personal Rex server on json-mini, from
 # the `rex` flake input's home-manager module. It runs as this user (systemd user service
 # `rex`) and survives logout because json-mini has lingering on (`loginctl enable-linger`).
 #
@@ -6,12 +6,17 @@
 # /etc/rex and a `rex` group, which home-manager can't manage on Pop!_OS, and only one
 # person uses this box.
 #
-# No network listener: the server is on its Unix socket only. Reach it from a Mac by
-# forwarding that socket over SSH and adding the local end in Rex for Mac
-# (Add Remote Host…) or with `rex hosts add`:
-#   ssh -N json-mini -L ~/.ssh/rex-json-mini.sock:/run/user/1000/rex/server.sock
-# Rex can't authenticate plain TCP/HTTP callers (`allowAnonymous` = shell as jasonwc for
-# anyone on the LAN), so don't add one; Rex for iOS needs Tailscale (services.rex.tailscale).
+# No network listener: the server is on its Unix socket only. Remote clients come in over
+# SSH (away from home, through the Firewalla WireGuard), and Rex sees the SSH login:
+#   - Rex for iOS (since 0.1.0-1959) and Rex for Mac: add host ssh://jasonwc@json-mini.lan.
+#     The device's key goes in modules/home/authorized-keys.nix.
+#   - CLI: rex -S ssh://jasonwc@json-mini.lan ls
+# Over SSH, Rex runs `rex` on this box, which non-interactive ssh finds through
+# ~/.nix-profile/bin (modules/home/zsh.nix). The Macs' older path, a forwarded socket from
+# modules/darwin/rex-tunnels.nix, still works until it's retired.
+# Don't add a plain TCP/HTTP listener: Rex can't authenticate those callers
+# (`allowAnonymous` = shell as jasonwc for anyone on the LAN). Tailscale isn't used either:
+# WireGuard + SSH is the plan (decided 2026-12-15).
 #
 #   rex server status                  # socket path, version
 #   journalctl --user -u rex           # server log
