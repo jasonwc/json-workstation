@@ -15,6 +15,15 @@
         User = "jasonwc";
       };
 
+      # JSON-MINI by its `.lan` name: Firewalla answers with one correct A record
+      # (192.168.124.140) and real AAAA records, so no IP pin. From away, the
+      # WireGuard VPN serves the same `.lan` DNS. The bare `json-mini` doesn't
+      # resolve without this block (no search domain).
+      "json-mini json-mini.lan" = {
+        HostName = "json-mini.lan";
+        User = "jasonwc";
+      };
+
       # Pin the json-lab k3s nodes to their static IPs: they don't take DHCP leases,
       # so Firewalla's `.lan` records are incomplete (json-lab-2 missing) and answer
       # AAAA with `::`, which ssh tries first and which lands on the local machine.
