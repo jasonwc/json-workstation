@@ -14,6 +14,7 @@ darwin.lib.darwinSystem {
     ../../modules/darwin/rex-tunnels.nix
     ../../modules/darwin/ssh-server.nix
     ./hub-gather.nix
+    ./pulse-serve.nix
     {
       networking.hostName = "JSON-PAPERBOOK";
       networking.localHostName = "JSON-PAPERBOOK";
