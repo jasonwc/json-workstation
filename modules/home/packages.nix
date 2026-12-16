@@ -22,6 +22,7 @@
     krew
     kubectl
     kubectl-cnpg
+    kubelogin-oidc # kubectl oidc-login: SSO kubeconfigs for Hyperbolic GKCs
     kubernetes-helm
     kustomize
     mob
