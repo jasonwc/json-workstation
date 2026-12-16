@@ -21,8 +21,7 @@ name = "tokyo-night"
 [terminal]
 # tmux.nix ran zsh; herdr uses a login $SHELL on macOS under "auto".
 shell_mode = "auto"
-# New panes/tabs inherit the source pane's cwd — matches how `mux` drops you
-# into the session's dir and tmux keeps cwd across splits.
+# New panes/tabs inherit the source pane's cwd, as tmux keeps cwd across splits.
 new_cwd = "follow"
 
 [keys]

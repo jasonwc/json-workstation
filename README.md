@@ -91,9 +91,8 @@ remain available alongside it. See `docs/coding-agents-setup.md` for subscriptio
 
 ## Other modules
 
-- `modules/home/tmux.nix` + `modules/home/mux`: tmux with a fixed per-directory
-  layout (smug) and a sesh picker (`mux`, `mux-iterm`, `mux-pick`); every host
-- `modules/home/herdr`: herdr, the agent multiplexer, piloted alongside `mux`,
+- `modules/home/tmux.nix`: tmux; every host
+- `modules/home/herdr`: herdr, the agent multiplexer,
   plus herdr-core (`hc`, pinned upstream binary in `herdr-core-native.nix`), the
   runtime the Herdr mobile apps reach over SSH; every host. Bump hc with
   `scripts/bump-agents.sh herdr-core`, never `hc update`
