@@ -69,7 +69,7 @@
             inherit darwin home-manager rex;
           };
           "JSON-PAPERBOOK" = import ./hosts/paperbook {
-            inherit darwin home-manager peon-ping;
+            inherit darwin home-manager peon-ping rex;
           };
         };
         homeConfigurations = {
