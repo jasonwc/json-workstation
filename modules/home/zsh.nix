@@ -166,6 +166,15 @@ in
         ssh -N -o ExitOnForwardFailure=yes "''${forwards[@]}" "$host"
       }
 
+      # Kubeconfig: ~/.kube/config (kind-forge) plus one file per cluster in
+      # ~/.kube/hyperbolic, written by hyperboliclabs tools/kube/sync.sh.
+      # Glob and join, no `$()` (see the macOS note above); (N) makes an empty
+      # or missing directory fine. Leaves KUBECONFIG alone when there is none.
+      () {
+        local -a kubeconfigs=(~/.kube/config(N) ~/.kube/hyperbolic/*.yaml(N))
+        (( ''${#kubeconfigs} )) && export KUBECONFIG=''${(j.:.)kubeconfigs}
+      }
+
       bindkey -e
       bindkey '^[^[[D' backward-word
       bindkey '^[^[[C' forward-word
