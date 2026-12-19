@@ -45,4 +45,5 @@ json-workstation — Nix flake managing system and home environment configuratio
 - JSON-MACBOOK16 runs monitoring exporters as launchd daemons (`hosts/personal-macbook/monitoring.nix`: node-exporter :9100, macmon :9101, Glances :61208), like json-mini's `monitoring.nix` user services
 - Git is configured to rebase on pull (no merge commits)
 - `PROJECT_BASE_DIR` and `PROJECT_FOLDER` both point to `~/workspace`
+- On JSON-Mini, `~/workspace` is split by owner: `jasonwc/` (personal: this repo, json-lab, json-agents, json-inference, side projects), `papercompute/` (Paper Compute) and `hyperboliclabs/` (Hyperbolic product validation). `~/.system` links to `~/workspace/jasonwc/json-workstation`, and json-mini's units point into `jasonwc/` (`inference-ui.nix`, `repo-docs.nix`)
 - On Linux, `home.sessionPath` adds `~/.nix-profile/bin` (`modules/home/zsh.nix`) so non-interactive `ssh host cmd` sees Nix tools; without it the Herdr apps can't find `hc`

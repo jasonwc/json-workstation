@@ -1,5 +1,5 @@
 # Model-swap page for the DGX Sparks: json-inference's `inference serve-ui`, run
-# from the checkout in ~/workspace/json-inference (the CLI already drives the
+# from the checkout in ~/workspace/jasonwc/json-inference (the CLI already drives the
 # Sparks over SSH from here). json-lab publishes it as http://models.json.lab
 # (ingress limited to the LAN and WireGuard). Login: basic auth with INFERENCE_UI_USER /
 # INFERENCE_UI_PASSWORD from 1Password (vault json-lab, item "env: json-lab .envrc"),
@@ -25,7 +25,7 @@ in
   systemd.user.services.inference-ui = {
     Unit.Description = "json-inference model-swap page (models.json.lab)";
     Service = {
-      WorkingDirectory = "%h/workspace/json-inference";
+      WorkingDirectory = "%h/workspace/jasonwc/json-inference";
       # Read when each command starts, so ExecStart sees what ExecStartPre rendered.
       EnvironmentFile = "-%t/inference-ui/ui-auth";
       ExecStartPre = "${renderAuth}";
