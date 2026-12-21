@@ -13,7 +13,7 @@
     serviceConfig = {
       Label = "com.user.pulse-serve";
       WorkingDirectory = "/Users/jasonwc/workspace/hyperboliclabs/tools/pulse";
-      ProgramArguments = [
+      ProgramArguments = import ../../modules/darwin/wait-for-nix.nix [
         "${pkgs.python3}/bin/python3"
         "-m"
         "http.server"

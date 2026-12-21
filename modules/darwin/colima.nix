@@ -40,7 +40,7 @@
   launchd.user.agents.colima = {
     serviceConfig = {
       Label = "com.user.colima";
-      ProgramArguments = [
+      ProgramArguments = import ./wait-for-nix.nix [
         "${pkgs.colima}/bin/colima"
         "start"
       ];

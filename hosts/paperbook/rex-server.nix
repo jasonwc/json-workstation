@@ -25,7 +25,7 @@ in
   launchd.user.agents.rex-server = {
     serviceConfig = {
       Label = "com.user.rex-server";
-      ProgramArguments = [
+      ProgramArguments = import ../../modules/darwin/wait-for-nix.nix [
         "${profile}/bin/rex"
         "server"
         "run"

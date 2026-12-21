@@ -23,7 +23,7 @@ let
   daemon = label: args: {
     serviceConfig = {
       Label = "com.user.${label}";
-      ProgramArguments = args;
+      ProgramArguments = import ../../modules/darwin/wait-for-nix.nix args;
       UserName = user;
       RunAtLoad = true;
       KeepAlive = true;
