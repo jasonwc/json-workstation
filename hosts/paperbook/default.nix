@@ -42,7 +42,12 @@ darwin.lib.darwinSystem {
       # here — one-time per machine:
       #   brew trust --formula datadog/lapdog/lapdog
       homebrew.taps = [ "datadog/lapdog" ];
-      homebrew.brews = [ "datadog/lapdog/lapdog" ];
+      homebrew.brews = [
+        "datadog/lapdog/lapdog"
+        # Local models; Homebrew's build pulls in mlx for Apple-silicon inference.
+        "ollama"
+        "uv"
+      ];
 
       users.users.jasonwc.home = "/Users/jasonwc";
       home-manager.backupFileExtension = "backup";
