@@ -16,6 +16,7 @@ darwin.lib.darwinSystem {
     ../../modules/darwin/ssh-server.nix
     ./hub-gather.nix
     ./pulse-serve.nix
+    ./rex-server.nix
     {
       networking.hostName = "JSON-PAPERBOOK";
       networking.localHostName = "JSON-PAPERBOOK";
@@ -78,11 +79,9 @@ darwin.lib.darwinSystem {
             peon-ping.homeManagerModules.default
             rex.homeManagerModules.default
           ];
-          # The rex command, so Rex clients that come in over ssh (Rexling on the Fold:
-          # ssh://jasonwc@<paperbook>) find the Rex server that Rex for Mac runs here,
-          # and can start it when the app isn't open. No launchd server like
-          # JSON-MACBOOK16's (hosts/personal-macbook/rex.nix): on this laptop the
-          # app runs the server. Reachable only while the Mac is awake.
+          # The rex command, used by the launchd Rex server (./rex-server.nix) and by
+          # Rex clients that come in over ssh (Rexling on the Fold:
+          # ssh://jasonwc@<paperbook>). Reachable only while the Mac is awake.
           programs.rex.enable = true;
           home.username = "jasonwc";
           home.homeDirectory = "/Users/jasonwc";

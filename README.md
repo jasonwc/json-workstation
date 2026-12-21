@@ -125,9 +125,13 @@ remain available alongside it. See `docs/coding-agents-setup.md` for subscriptio
 
 [Rex](https://www.superlogical.com/rex/docs) (Superlogical's multiplexer, private
 beta) comes from the `rex` flake input (preview channel). Personal servers run on
-json-mini (`hosts/json-mini/rex.nix`, systemd user service `rex`) and
-JSON-MACBOOK16 (`hosts/personal-macbook/rex.nix`, launchd `com.user.rex-server`),
-listening only on their Unix sockets. Rex for Mac reaches them through SSH socket
+json-mini (`hosts/json-mini/rex.nix`, systemd user service `rex`),
+JSON-MACBOOK16 (`hosts/personal-macbook/rex.nix`, launchd `com.user.rex-server`) and
+JSON-PAPERBOOK (`hosts/paperbook/rex-server.nix`, launchd `com.user.rex-server`, in
+place of Rex for Mac's bundled server), listening only on their Unix sockets. All
+three follow the flake's `rex` pin. On JSON-PAPERBOOK, `update` leaves the running
+server alone; a new version starts at the next login, or with
+`launchctl kickstart -k gui/$(id -u)/com.user.rex-server` (ends sessions). Rex for Mac reaches them through SSH socket
 forwards from `modules/darwin/rex-tunnels.nix`: each Mac lists its targets in
 `rexTunnels.hosts` and gets a launchd agent per target, with the local end at
 `~/.ssh/rex-<host>.sock` (add that path in Rex for Mac). JSON-PAPERBOOK targets
