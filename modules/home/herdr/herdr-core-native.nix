@@ -21,25 +21,25 @@
 }:
 
 let
-  version = "0.1.20";
+  version = "0.1.23";
 
   # nix system -> (release target, sha256 hex from the release manifest)
   platforms = {
     aarch64-darwin = {
       target = "macos-aarch64";
-      sha256 = "e58985d3fef6e909f33d3c5a4426e4898c81564a557d4636591cec9e3a06af26";
+      sha256 = "42627cb9328d181b80aaa82f64e4f404fd7df12f9f8c723269d7208d5ea76d09";
     };
     x86_64-darwin = {
       target = "macos-x86_64";
-      sha256 = "36c0331c3ffea0ffaada195b89a3c7496f7f3fc5bf35e4605c19c84e5c205a56";
+      sha256 = "e0fb56a1ed6209bfff082ad78344e2b5847fbe3122db55df355d5bbb4c2a8e33";
     };
     aarch64-linux = {
       target = "linux-aarch64";
-      sha256 = "5f3037379d15cc76cfc72d2fd1a4262ea1c5b24df278bf7cfd8adcff7b914862";
+      sha256 = "7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d";
     };
     x86_64-linux = {
       target = "linux-x86_64";
-      sha256 = "ac6b86890c451a37584620aaa438b71bc0d0bd430a2e7c1d7e095f052c414e74";
+      sha256 = "c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d";
     };
   };
 

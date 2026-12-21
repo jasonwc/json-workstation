@@ -18,25 +18,25 @@
 }:
 
 let
-  version = "1.5.2";
+  version = "1.10.0";
 
   # nix system -> (release platform key, sha256 hex from SHA256SUMS)
   platforms = {
     aarch64-darwin = {
       key = "darwin-arm64";
-      sha256 = "56b5e194d485ced555667b8ba3276157a8272e9ecde9e001e428af80985bdd9b";
+      sha256 = "f62b267c3f5a47b5cf2c560f883b599f530be1729e5a33b4df4769e9b32b1f8f";
     };
     x86_64-darwin = {
       key = "darwin-x64";
-      sha256 = "f997a088613514ac97d913aeea7642094d84fe6d46854ff7e64e2c12e536dc50";
+      sha256 = "ef00212bb6347f81c9c0ab1fde4d07ba958ffb26078e07e6c6202ab1907fe4e6";
     };
     aarch64-linux = {
       key = "linux-arm64";
-      sha256 = "42805cd5615952fcbbfc9c56b04f8feb84395134952e169a6cdc8d7676975666";
+      sha256 = "8a481b3a167f8442813e2263b1f6025a99480ac39b1d02f841b4627a8b2aaaba";
     };
     x86_64-linux = {
       key = "linux-x64";
-      sha256 = "811c6f2c9e7aaee252b5404252e556fb713aa209c1f7f924226aa77d4ef70cb5";
+      sha256 = "9d3ab63c88f9974b74526b206592f50b2ef6e5858a5016d174a0234b28a6bd82";
     };
   };
 

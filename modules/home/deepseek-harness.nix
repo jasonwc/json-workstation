@@ -11,7 +11,7 @@
 # patch). Hosted DeepSeek still works once a key is entered on the Models page;
 # the key stays in ~/.dsh/.credentials.yaml, never in Nix.
 let
-  version = "0.2.2-rc.1";
+  version = "0.3.0-rc.4";
   inference = import ./json-lab-models.nix;
 
   # dsh 0.2.x boots profiles through node-addon-require-builtin, which finds a

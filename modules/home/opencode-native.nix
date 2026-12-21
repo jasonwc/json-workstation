@@ -17,25 +17,25 @@
 }:
 
 let
-  version = "1.19.5";
+  version = "2.6.6";
 
   # nix system -> (release asset, sha256 hex from the asset digest)
   platforms = {
     aarch64-darwin = {
       asset = "opencode-darwin-arm64.zip";
-      sha256 = "c1c9e62521192192ef4c3ed1355ada2144055bddb61682217e997b03c55203c1";
+      sha256 = "bb743972e90a818371c432e7076646b7fb2872b94c8b3ebd31717de4c636253d";
     };
     x86_64-darwin = {
       asset = "opencode-darwin-x64.zip";
-      sha256 = "b0212efa6db347187225a17fa3a31c6b261bf4c9f1589a290b0ca902d720d250";
+      sha256 = "2a428599e550cfd22b70a761c16d06b83f3e77f60ff6e136457e9bff33131caa";
     };
     aarch64-linux = {
       asset = "opencode-linux-arm64.tar.gz";
-      sha256 = "fae5be262d693b7c5e562856cc473e59e741772936db0c0600ac0d5ed5bd088b";
+      sha256 = "503b9673ef2d38ff0ac9253388b9eb51a239d7d11af2fc8388d9872e0a67bba2";
     };
     x86_64-linux = {
       asset = "opencode-linux-x64.tar.gz";
-      sha256 = "588310a336fa3b9df36b3f0225b26f679d453efaad0cf3d66c3651ef3ec1647a";
+      sha256 = "66c939505a2f03124afbe472501be419ab12c41458563ae09932c8bc6aa5072e";
     };
   };
 

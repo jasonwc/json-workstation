@@ -16,25 +16,25 @@
 }:
 
 let
-  version = "0.175.0";
+  version = "0.179.0";
 
   # nix system -> (rust target triple, sha256 hex from codex-package_SHA256SUMS)
   platforms = {
     aarch64-darwin = {
       target = "aarch64-apple-darwin";
-      sha256 = "b945d88aa513c6eaa7bb8cacf8e81622e87653e72b205babacd8962362000915";
+      sha256 = "f5ddaf7d46079c0129c96a7f338aaa45720dc01ff0c27354c211e7beeecc9333";
     };
     x86_64-darwin = {
       target = "x86_64-apple-darwin";
-      sha256 = "a90885a085ac952293f87ce98e521948bf9cdb2482e003a76bc64a862e67932c";
+      sha256 = "5010d99ff76640592280ef1a9af4b784ea7dd035baddca03894bc32892c03f61";
     };
     aarch64-linux = {
       target = "aarch64-unknown-linux-musl";
-      sha256 = "6eae104bf6fe9db0ab2549bd24153433e3cd85072a8f9a608de4071d49992c98";
+      sha256 = "2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179";
     };
     x86_64-linux = {
       target = "x86_64-unknown-linux-musl";
-      sha256 = "b9ee41b79c26c8317001828fc6dd4ea30b38c8b191ec53ae8d56bf3148672281";
+      sha256 = "415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf";
     };
   };
 

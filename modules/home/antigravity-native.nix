@@ -16,30 +16,30 @@
 }:
 
 let
-  version = "1.5.27";
-  build = "6126849739325440";
+  version = "1.6.2";
+  build = "5778170989903872";
 
   # nix system -> upstream platform dir, tarball name, sha512 hex from manifest.json
   platforms = {
     aarch64-darwin = {
       file = "cli_mac_arm64.tar.gz";
       dir = "darwin-arm";
-      sha512 = "3a6b3b50c27d2977439518818bfedb18f76df7248be7b0a9fe8cfdc2fd70e1fdd761be1fff08ef58311f9b90484ae80cf169d00a4925ecbdd8307875423b1ff2";
+      sha512 = "ded8de85ff554477e38d1d8786c46379dfe814c5eae9781a54cefb4aee5895e37e35f2cbb87bf985e62afd6c88f5b62619e51ff4c918053168ef82d6990cf2ff";
     };
     x86_64-darwin = {
       file = "cli_mac_x64.tar.gz";
       dir = "darwin-x64";
-      sha512 = "bb9490c4279769d4e5a0c9e8719ef16e77a40815bc42f5ea5a7f67c6b93148d39c8e8ced5faacdd225532967f7b42bf6363dd525b9974a443bd0d30f5e75289a";
+      sha512 = "504ebc57553f4425c4294bffe08701fef46e841c55e8104210ed4faf987fe3aca67bfebfc3345e2be5fca4c7af4493284c1e4f4e62c155df10d0cbf6ce20c136";
     };
     aarch64-linux = {
       file = "cli_linux_arm64_musl.tar.gz";
       dir = "linux-arm-musl";
-      sha512 = "f5eb581d81cebb247c7a5aefb8d6cdb1db75cb2e5a44aa438697486a1df95e919716dccd681978cbff3ecf6e401651c3decd2587cdddce1090207f609d1e66ab";
+      sha512 = "c94cf7c0efd655877317493b10ca73a1c2c53a92e7425480c3b5ee2608ce293899bb7c4d4314e8fde4b752f968798b465f36c38c5ec86f7ff442f76df317fef4";
     };
     x86_64-linux = {
       file = "cli_linux_x64_musl.tar.gz";
       dir = "linux-x64-musl";
-      sha512 = "636f1ac4050ea1a3b6c322fa74b758805c35323e5c17d652820916d1c1e249925fea0f5a84a43a238db6cf0b5a5114462d6925ed7281a601508cfb1703d130fb";
+      sha512 = "9e339db49a01a7edc4c5f7bceebde13232b955db13cd7c2669fdf6112885b22c8733e36ddf6a52abeb6974818c11a4ba82e939bcf83ef770791c39eb6f9ce3d7";
     };
   };
 
