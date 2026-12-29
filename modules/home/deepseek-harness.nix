@@ -22,22 +22,22 @@ let
   # https://nodejs.org/dist/v<version>/SHASUMS256.txt.
   node = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "nodejs-official";
-    version = "24.22.2";
+    version = "24.24.0";
 
     src =
       let
         platforms = {
           aarch64-darwin = {
             key = "darwin-arm64";
-            sha256 = "1f5ac075be50bed4780ea3be19a007fda95ea4d527d28d76d0b91de47d915115";
+            sha256 = "b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960";
           };
           x86_64-linux = {
             key = "linux-x64";
-            sha256 = "48cc0e21e048790e54c0cf5749c2725005313d652651c40b7a21feb9697aaf75";
+            sha256 = "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17";
           };
           aarch64-linux = {
             key = "linux-arm64";
-            sha256 = "eb187837a2230d4047161ac0be008584e16b46f726e9c9490ee35dc6b17d9ba8";
+            sha256 = "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31";
           };
         };
         plat =
