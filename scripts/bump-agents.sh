@@ -102,7 +102,7 @@ bump_antigravity() {
   }
   set_version $f "$v"
   BUILD="$build" perl -0pi -e 's/^(\s*build = ")[^"]+(";)/${1}$ENV{BUILD}${2}/m' $f
-  for d in darwin-arm darwin-x64 linux-arm-musl linux-x64-musl; do
+  for d in darwin-arm darwin-x64 linux-arm linux-x64; do
     local sha
     sha=$(jq -r --arg d "$d" '.platforms[$d].sha512' <<<"$m")
     [[ $sha =~ ^[0-9a-f]{128}$ ]] || {

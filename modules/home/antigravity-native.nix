@@ -6,8 +6,9 @@
 #   https://storage.googleapis.com/antigravity-public/antigravity-cli/<version>-<build>/manifest.json
 # (plain hex sha512 per platform; <build> is the id after the version in its URLs).
 #
-# Linux uses the musl builds (the same artifacts nixpkgs ships for musl hosts);
-# autoPatchelfHook covers any dynamic dependency they still have.
+# Linux uses the glibc builds: upstream stopped publishing musl ones in 1.6.6.
+# autoPatchelfHook sets Nix's glibc loader, which loads libc and the rest from
+# that glibc (system `ldd` lists /lib, but LD_DEBUG shows Nix's at run time).
 {
   lib,
   stdenvNoCC,
@@ -16,30 +17,30 @@
 }:
 
 let
-  version = "1.6.2";
-  build = "5778170989903872";
+  version = "1.6.6";
+  build = "4992065071874048";
 
   # nix system -> upstream platform dir, tarball name, sha512 hex from manifest.json
   platforms = {
     aarch64-darwin = {
       file = "cli_mac_arm64.tar.gz";
       dir = "darwin-arm";
-      sha512 = "ded8de85ff554477e38d1d8786c46379dfe814c5eae9781a54cefb4aee5895e37e35f2cbb87bf985e62afd6c88f5b62619e51ff4c918053168ef82d6990cf2ff";
+      sha512 = "3c117c087b796aaed535e51ef1fca6213717126e7dd4fc27759c4dbcd8dc2affa03bf5b80639c4c51f5b5d4765cb835c383c1900a8941c004c1994838314d5e2";
     };
     x86_64-darwin = {
       file = "cli_mac_x64.tar.gz";
       dir = "darwin-x64";
-      sha512 = "504ebc57553f4425c4294bffe08701fef46e841c55e8104210ed4faf987fe3aca67bfebfc3345e2be5fca4c7af4493284c1e4f4e62c155df10d0cbf6ce20c136";
+      sha512 = "a60f20dbfb46199d656c6d22451e3e92dcc6a8b358753f486f64ea0773935498e9416d92358ebeecd130a1469efaee261023eede572dc69a118e970bea5d35c1";
     };
     aarch64-linux = {
-      file = "cli_linux_arm64_musl.tar.gz";
-      dir = "linux-arm-musl";
-      sha512 = "c94cf7c0efd655877317493b10ca73a1c2c53a92e7425480c3b5ee2608ce293899bb7c4d4314e8fde4b752f968798b465f36c38c5ec86f7ff442f76df317fef4";
+      file = "cli_linux_arm64.tar.gz";
+      dir = "linux-arm";
+      sha512 = "d0dbc8a04b0f86ae948bfde904ba52de1e019ddfe0c317b58da6bb2c0fee303477697da4a7311a4d228807ca9c2746ea63aee0eb6451b11e49ec182a87f157c4";
     };
     x86_64-linux = {
-      file = "cli_linux_x64_musl.tar.gz";
-      dir = "linux-x64-musl";
-      sha512 = "9e339db49a01a7edc4c5f7bceebde13232b955db13cd7c2669fdf6112885b22c8733e36ddf6a52abeb6974818c11a4ba82e939bcf83ef770791c39eb6f9ce3d7";
+      file = "cli_linux_x64.tar.gz";
+      dir = "linux-x64";
+      sha512 = "bf0ca3bea8bf83485f689da9122924763ccbb1dd6845ef5d2a50feb53599cb9cc4696490eb3a273f7ac6c4d3381821751c0ab4b8196dc09fb949999d64a0c8b2";
     };
   };
 
