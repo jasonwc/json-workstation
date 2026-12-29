@@ -40,8 +40,8 @@ cd json-workstation && bash hosts/<host>/bootstrap.sh
 ```
 
 - **Macs** (`personal-macbook`, `paperbook`; needs Xcode Command Line Tools):
-  pulls SSH keys from GitHub, installs Determinate Nix with the FlakeHub cache
-  and Homebrew, symlinks `~/.system` and applies nix-darwin. Then enable the 1Password SSH agent and CLI integration in
+  pulls SSH keys from GitHub, installs Determinate Nix (no FlakeHub login or
+  cache: nothing here needs them) and Homebrew, symlinks `~/.system` and applies nix-darwin. Then enable the 1Password SSH agent and CLI integration in
   1Password developer settings.
 - **json-mini** (`json-mini`): configures the SSH server (key-only auth,
   authorized_keys seeded from github.com/jasonwc.keys), disables

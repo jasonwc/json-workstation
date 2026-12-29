@@ -97,41 +97,6 @@ install_nix() {
   fi
 }
 
-# ---------- FlakeHub login ----------
-# cache.flakehub.com returns 401 to unauthenticated requests, so the cache
-# is unusable until determinate-nixd has a valid token. This step opens
-# the browser flow when needed.
-
-ensure_flakehub_login() {
-  if determinate-nixd status 2>/dev/null | grep -q "Logged in: true"; then
-    info "FlakeHub: already logged in."
-    return
-  fi
-  warn "Not logged in to FlakeHub — cache.flakehub.com will 401 without it."
-  info "Launching 'sudo determinate-nixd login' (browser flow)..."
-  sudo determinate-nixd login
-}
-
-# ---------- FlakeHub binary cache ----------
-# cache.flakehub.com has much better aarch64-darwin coverage than
-# cache.nixos.org. The trusted-public-keys ship in Determinate's default
-# /etc/nix/nix.conf, so we only need to add it as a substituter.
-# Lives in nix.custom.conf because Determinate replaces nix.conf on updates.
-
-setup_flakehub_cache() {
-  local conf="/etc/nix/nix.custom.conf"
-  if ! sudo test -f "$conf"; then
-    info "Creating $conf..."
-    sudo install -m 644 /dev/null "$conf"
-  fi
-  if sudo grep -qE '^extra-substituters[[:space:]]*=.*cache\.flakehub\.com' "$conf"; then
-    info "FlakeHub cache already configured in $conf."
-  else
-    info "Adding FlakeHub cache to $conf..."
-    echo "extra-substituters = https://cache.flakehub.com" | sudo tee -a "$conf" > /dev/null
-  fi
-}
-
 # ---------- Homebrew ----------
 # nix-darwin's homebrew.enable manages the Brewfile but does NOT install brew
 # itself — it has to already be on the system before darwin-rebuild runs.
@@ -180,8 +145,7 @@ apply_darwin() {
     darwin-rebuild switch --flake "$SYSTEM_DIR#$HOSTNAME"
   else
     info "First run — applying via 'nix run nix-darwin'..."
-    sudo nix --extra-substituters https://cache.flakehub.com \
-      run nix-darwin -- switch --flake "$SYSTEM_DIR#$HOSTNAME"
+    sudo nix run nix-darwin -- switch --flake "$SYSTEM_DIR#$HOSTNAME"
   fi
 }
 
@@ -196,8 +160,6 @@ main() {
   need_sudo
   import_github_keys
   install_nix
-  setup_flakehub_cache
-  ensure_flakehub_login
   install_homebrew
   link_repo
   apply_darwin

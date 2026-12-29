@@ -16,9 +16,9 @@
     "chatgpt"
     "claude"
     "conductor"
-    "cursor"
     "discord"
     "google-chrome"
+    "grok-build-app" # Cursor; Homebrew renamed the cask (the app is now Grok Build)
     "iterm2"
     "loop"
     "loopback"
